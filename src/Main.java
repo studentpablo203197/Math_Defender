@@ -21,6 +21,7 @@ public class Main extends Application {
     }
 
     public static void ustawScene(Parent root){
+        int a;
         if (primaryStage.getScene() == null) {
             primaryStage.setScene(new Scene(root, 1280, 720));
         } else {
