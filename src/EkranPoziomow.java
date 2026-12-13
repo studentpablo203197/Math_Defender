@@ -17,7 +17,7 @@ public class EkranPoziomow {
             int nrPoziomu = i;
             Button przyciskPoziomu = new Button("Poziom " + nrPoziomu);
             przyciskPoziomu.setPrefSize(140, 80);
-            przyciskPoziomu.setOnAction(e -> EkranGry.pokazEkranGry(nrPoziomu));
+            przyciskPoziomu.setOnAction(e -> EkranGry.startPoziomu(nrPoziomu));
             poziomy.getChildren().add(przyciskPoziomu);
         }
 
@@ -30,4 +30,5 @@ public class EkranPoziomow {
 
         Main.ustawScene(uklad);
     }
+
 }

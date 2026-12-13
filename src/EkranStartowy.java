@@ -15,7 +15,7 @@ public class EkranStartowy {
         Button PrzyciskWyjscie = new Button("Wyjście");
 
         przyciskPoziomy.setOnAction(e -> EkranPoziomow.pokazMenuPoziomow());
-        przyciskReset.setOnAction(e -> System.out.println("Reset progresu *TODO*"));
+        przyciskReset.setOnAction(e -> DaneUzytkownika.resetDanych());
         PrzyciskWyjscie.setOnAction(e -> Main.closeApp());
 
         VBox uklad = new VBox(20, tytul, przyciskPoziomy, przyciskReset, PrzyciskWyjscie);

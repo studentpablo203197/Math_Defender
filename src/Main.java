@@ -7,6 +7,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
 
     public static Stage primaryStage;
+    public static DaneUzytkownika[] danePoziomow = new DaneUzytkownika[5];
 
     static void main(String[] args) {
         launch(args);
@@ -16,8 +17,12 @@ public class Main extends Application {
         primaryStage = stage;
         primaryStage.setTitle("Math Defender");
         primaryStage.setResizable(false);
-        EkranStartowy.pokazMenuStartowe();
         primaryStage.show();
+
+        for (int i = 0; i < danePoziomow.length; i++){
+            danePoziomow[i] = new DaneUzytkownika(i+1);
+        }
+        EkranStartowy.pokazMenuStartowe();
     }
 
     public static void ustawScene(Parent root){

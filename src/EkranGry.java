@@ -1,3 +1,5 @@
+import javafx.animation.Animation;
+import javafx.animation.AnimationTimer;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -9,14 +11,23 @@ import javafx.scene.control.Button;
 import javafx.geometry.Insets;
 
 public class EkranGry {
-    static int a = 1;
-    static int b = 0;
+    private static int a = 1;
+    private static int b = 0;
+    private static boolean czyUkonczono = false;
+
+    private static long startCzas;
+    private static double stopCzas;
+    private static AnimationTimer timer;
+    private static Label labelTimer;
 
     public static void pokazEkranGry(int nrPoziomu){
         BorderPane root = new BorderPane();
+        labelTimer = new Label("Czas: 0.00");
+        labelTimer.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
 
         VBox lewyPanel = new VBox(12,
                 new Label("Poziom " + nrPoziomu),
+                labelTimer,
                 new Button("dy/dx"),
                 new Button("∫F(x)dx"),
                 new Label("Parametr a"),
@@ -37,7 +48,7 @@ public class EkranGry {
         przyciskStrzal.setOnAction(e -> System.out.println("Oddano strzał na poziomie " + nrPoziomu));
 
         Button przyciskPowrot = new Button("Wyjdź z poziomu");
-        przyciskPowrot.setOnAction(e -> EkranPoziomow.pokazMenuPoziomow());
+        przyciskPowrot.setOnAction(e -> koniecPoziomu(nrPoziomu));
 
         HBox bottomPanel = new HBox(20, new Label("f(x) = "+a+ "x + "+b), przyciskStrzal, przyciskPowrot);
         bottomPanel.setPadding(new Insets(15));
@@ -49,5 +60,39 @@ public class EkranGry {
         root.setBottom(bottomPanel);
 
         Main.ustawScene(root);
+    }
+    public static void startPoziomu(int numer){
+        EkranGry.pokazEkranGry(numer);
+        timer = null;
+        czyUkonczono = true; //ZMIENIĆ PÓŹNIEJ
+        startCzas = System.nanoTime();
+
+        timer = new AnimationTimer() {
+            @Override
+            public void handle(long l) {
+                double minelo = (l - startCzas) /1000000000.0;
+                labelTimer.setText(String.format("Czas: %.0f",minelo));
+            }
+        };
+        timer.start();
+    }
+
+    public static void koniecPoziomu(int numer){
+        timer.stop();
+        stopCzas = (System.nanoTime() - startCzas) / 1000000000.0;
+        if (czyUkonczono){
+            Main.danePoziomow[numer-1].zmienDane(stopCzas);
+            ObslugaPlikow.zapiszDoPliku(Main.danePoziomow);
+            System.out.println("Poziom " + numer + " został zakończony z ukończeniem.");
+            System.out.println(Main.danePoziomow[numer-1].numerPoziomu + "\n");
+            System.out.println(Main.danePoziomow[numer-1].czasUkonczenia + "\n");
+            System.out.println(Main.danePoziomow[numer-1].czyUkonczono + "\n");
+        }
+        else {
+            System.out.println("Poziom " + numer + " został zakończony bez ukończenia.");
+        }
+        System.out.println("Czas zakończenia: "+ stopCzas);
+        czyUkonczono = false;
+        EkranPoziomow.pokazMenuPoziomow();
     }
 }
